@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tic-Tac-Toe for two players or against the computer, by Mohamed Zain.">
+  <title>Tic-Tac-Toe</title>
+  <script>
+    let theme = null;
+    try { theme = localStorage.getItem("theme"); } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./src/css/styles.css">
+  <script type="module" src="./src/js/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Tic-Tac-Toe</h1>
+      <button type="button" id="themeBtn">Theme</button>
+      <button type="button" id="soundBtn">Sound on</button>
+    </header>
+    <dl class="scores">
+      <div><dt id="oneLabel"></dt><dd id="oneScore">0</dd></div>
+      <div><dt>Ties</dt><dd id="tiesScore">0</dd></div>
+      <div><dt id="twoLabel"></dt><dd id="twoScore">0</dd></div>
+    </dl>
+    <p class="status" id="status" role="status"></p>
+    <div class="board-wrap">
+      <div class="board" id="board" aria-label="Game board"></div>
+      <svg class="win-line" id="winLine" aria-hidden="true"></svg>
+    </div>
+    <nav class="actions">
+      <button type="button" id="undoBtn">Undo</button>
+      <button type="button" id="newBtn">New round</button>
+      <button type="button" id="settingsBtn">Settings</button>
+      <button type="button" id="resetBtn">Reset scores</button>
+    </nav>
+    <footer><button type="button" id="devBtn">Developed by <strong>Mohamed Zain</strong></button></footer>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" id="settingsForm">
+      <h2>New game</h2>
+      <fieldset><legend>Opponent</legend><label><input type="radio" name="mode" value="cpu" required><span>Computer</span></label><label><input type="radio" name="mode" value="pvp" required><span>Two players</span></label></fieldset>
+      <fieldset><legend>Computer level</legend><label><input type="radio" name="level" value="easy" required><span>Easy</span></label><label><input type="radio" name="level" value="medium" required><span>Medium</span></label><label><input type="radio" name="level" value="hard" required><span>Hard</span></label></fieldset>
+      <fieldset><legend>Board</legend><label><input type="radio" name="size" value="3" required><span>3×3</span></label><label><input type="radio" name="size" value="4" required><span>4×4</span></label><label><input type="radio" name="size" value="5" required><span>5×5</span></label></fieldset>
+      <fieldset><legend>Your mark</legend><label><input type="radio" name="symbol" value="X" required><span>X</span></label><label><input type="radio" name="symbol" value="O" required><span>O</span></label></fieldset>
+      <p class="hint">Get 3 in a row on 3×3, or 4 in a row on larger boards.</p>
+      <div class="row"><button class="primary" value="start">Start game</button><button value="cancel" formnovalidate>Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="resultDialog">
+    <h2 id="resultText"></h2>
+    <div class="row"><button type="button" class="primary" id="nextBtn">Next round</button><form method="dialog"><button>View board</button></form></div>
+  </dialog>
+
+  <dialog id="devDialog">
+    <h2>Mohamed Zain</h2>
+    <p class="role">Full-Stack Developer</p>
+    <p>I build web products end to end, from the database to the last pixel. I care about clean structure, reliable behavior and interfaces that feel obvious to use.</p>
+    <h3>Toolbox</h3>
+    <ul class="chips"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Tailwind CSS</li><li>Python</li><li>Django REST Framework</li></ul>
+    <h3>Find me online</h3>
+    <ul class="social"><li><a href="https://github.com/MohamedZainAlabdeen" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/github.svg" alt="GitHub" width="22" height="22"></a></li><li><a href="https://www.linkedin.com/in/mohamedzaon-dev" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/linkedin.svg" alt="LinkedIn" width="22" height="22"></a></li><li><a href="https://www.instagram.com/mohamedzain.dev" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/instagram.svg" alt="Instagram" width="22" height="22"></a></li><li><a href="https://www.facebook.com/mohamed.zain.4212" target="_blank" rel="noopener noreferrer"><img src="./assets/icons/facebook.svg" alt="Facebook" width="22" height="22"></a></li></ul>
+    <form method="dialog" class="row"><button>Close</button></form>
+  </dialog>
+</body>
+</html>
