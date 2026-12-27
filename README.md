@@ -1,5 +1,7 @@
 # Tic-Tac-Toe
 
+**[Play it live](https://mohamedzainalabdeen.github.io/tictactoe/)**
+
 A calm pencil-and-paper take on a classic, built with vanilla JavaScript. No dependencies, no build step.
 
 ## Features
